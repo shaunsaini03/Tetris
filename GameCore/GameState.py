@@ -4,6 +4,7 @@ import curses
 from .PieceTypes import PIECE_TYPES
 from .Pieces import Piece
 import random
+from Utils.debug import debug
 
 class Status(Enum):
     LOSE = -1
@@ -34,6 +35,8 @@ class GameState():
         board_copy = [row[:] for row in self.board.grid]
 
         shape = self.curr_piece.rotation
+        debug('render_screen', shape=shape, x=self.piece_x, y=self.piece_y)
+
         for dy in range(4):
             for dx in range(4):
                 if shape[dy][dx] == '#':
@@ -67,9 +70,17 @@ class GameState():
             self.piece_x -= 1
         if action == Action.RIGHT and self.board.is_valid_position(self.curr_piece, self.piece_x + 1, self.piece_y):
             self.piece_x += 1
+        
+
+        # Rotations: make a copy piece with the next rotation. If it is valid position then rotate the curr_piece. If not we just return none
+        next_rotation = Piece(self.curr_piece.piece_type, rotation_idx=self.curr_piece.get_next_rotation_idx())
+        if action == Action.ROTATE and self.board.is_valid_position(next_rotation, self.piece_x, self.piece_y):
+            self.curr_piece.rotate_piece()
         # handle rotations later
         # if action == Action.ROTATE:
         #     self.curr_piece.rotate_piece()
+    
+
     
 
 

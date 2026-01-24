@@ -51,6 +51,7 @@ def main(stdscr):
                 state.apply_gravity()
                 render_ascii(stdscr, state)
             accumulator -= TICK_DURATION
+            
 
             
 
