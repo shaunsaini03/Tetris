@@ -9,7 +9,6 @@ from Utils.debug import debug
 class Status(Enum):
     LOSE = -1
     RUNNING = 0
-    WIN = 1
     
 
 class Action(Enum):
@@ -60,11 +59,25 @@ class GameState():
             self.piece_y += 1
         else:
             self.lock_piece()
+            self.remove_lines()
+            self.check_game_over()
+            
 
     def lock_piece(self):
         self.board.lock_piece(self.curr_piece, self.piece_x, self.piece_y)
         self.curr_piece = self.generate_piece()
+
+    def remove_lines(self):
+        num_removed_lines = self.board.remove_lines()
+        multiplier = num_removed_lines**2
+        self.score += 10 * multiplier * num_removed_lines
+        self.lines += num_removed_lines
     
+    def check_game_over(self):
+        game_over = self.board.check_game_over()
+        if game_over:
+            self.status = Status.LOSE
+
     def apply_action(self, action):
         if action == Action.LEFT and self.board.is_valid_position(self.curr_piece, self.piece_x -1, self.piece_y):
             self.piece_x -= 1
@@ -76,40 +89,13 @@ class GameState():
         next_rotation = Piece(self.curr_piece.piece_type, rotation_idx=self.curr_piece.get_next_rotation_idx())
         if action == Action.ROTATE and self.board.is_valid_position(next_rotation, self.piece_x, self.piece_y):
             self.curr_piece.rotate_piece()
-        # handle rotations later
-        # if action == Action.ROTATE:
-        #     self.curr_piece.rotate_piece()
-    
-
-    
-
-
-
-
-
-    def move(self):
-        # temporary function use apply_grav and action instead
-        #for now just handle gravity
-
-        self.piece_y += 1
-        
-        pass
-
-    
 
     def generate_piece(self):
         piece_key = random.sample(list(PIECE_TYPES.keys()), 1)[0]
         piece = Piece(piece_key)
         self.piece_x = self.board.width // 2
         self.piece_y = 0
-        return piece
-        
-
-    def check_rotate_piece(self, piece):
-        pass
-
-    def rotate_piece(self, piece):
-        pass
+        return piece 
 
     def set_action(self, key):
         match key:

@@ -4,7 +4,7 @@ from GameCore.Board import Board
 
 import time
 
-TPS = 60
+TPS = 240
 TICK_DURATION = 1 / TPS
 GRAVITY_TICKS = 30
 
@@ -51,7 +51,8 @@ def main(stdscr):
                 state.apply_gravity()
                 render_ascii(stdscr, state)
             accumulator -= TICK_DURATION
-            
+    
+
 
             
 

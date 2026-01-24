@@ -35,11 +35,34 @@ class Board():
                     by = y + dy
                     bx = x + dx
                     self.grid[by][bx] = '#'
-        
-        #check the rows to see
-
-
+        #check the rows to see if we need any deletions and then delete from the board 
     
+    def remove_lines(self):
+        num_removed = 0
+        for arr_idx in range(self.height):
+            complete = True
+            for char_idx in range(self.width):
+                if self.grid[arr_idx][char_idx] == '-':
+                    complete = False
+                    break
+            if complete:
+                num_removed += 1
+                for char_idx in range(self.width):
+                    self.grid[arr_idx][char_idx] = '-'
+                #shift rows down 1
+                for col in range(self.width):
+                    for row in range(arr_idx, 0, -1):
+                        self.grid[row][col] = self.grid[row - 1][col]
+        return num_removed
+
+
+    def check_game_over(self):
+        for row in range(self.height - self.visible_height):
+            for col in range(self.width):
+                if self.grid[row][col] == '#':
+                    return True
+        return False
+
 
     
 
