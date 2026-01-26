@@ -4,7 +4,7 @@ from GameCore.Board import Board
 
 import time
 
-TPS = 240
+TPS = 60
 TICK_DURATION = 1 / TPS
 GRAVITY_TICKS = 30
 
@@ -21,12 +21,11 @@ def render_ascii(stdscr, state):
 
 
 
-
+# Add Agent Mode
 def main(stdscr):
     curses.curs_set(0)
     stdscr.nodelay(True)
     stdscr.keypad(True)
-
     last_time = time.perf_counter()
     accumulator = 0.0
     tick = 0
