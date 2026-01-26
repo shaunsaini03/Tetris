@@ -34,7 +34,6 @@ class GameState():
         board_copy = [row[:] for row in self.board.grid]
 
         shape = self.curr_piece.rotation
-        debug('render_screen', shape=shape, x=self.piece_x, y=self.piece_y)
 
         for dy in range(4):
             for dx in range(4):
@@ -61,6 +60,8 @@ class GameState():
             self.lock_piece()
             self.remove_lines()
             self.check_game_over()
+            if self.mode == 'agent':
+                return 'clear'
             
 
     def lock_piece(self):
@@ -107,6 +108,7 @@ class GameState():
                 return Action.ROTATE
             case -1:
                 return None
+
 
 
     
