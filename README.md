@@ -22,6 +22,7 @@ Controls are left arrow, right arrow to move left or right. Hit space to rotate 
 
 Currently, can be improved to allow for a better enumeration of possible placements, as well as fine tuning the scoring function with better heuristics and weights. 
 
+![Agent Demo](Assets/tetris.gif)
 
 # Contributions
 
